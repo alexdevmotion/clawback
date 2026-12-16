@@ -237,6 +237,11 @@ function effect(name, t, v) {
     case 'turn': chime([72, 77], .088, .114); break;
     case 'step': click(0, 410 * pitch, .082); click(.067, 610 * pitch, .072); break;
     case 'jump': sweep(192, 742, .25, .138, 'triangle'); sweep(360, 940, .21, .044); break;
+    case 'canopy':
+      noise(t, 1250, .39, .23 * v);
+      sweep(210, 77, .22, .17);
+      chime([81, 88, 93], .05, .09);
+      break;
     case 'land': sweep(145, 41, .18, .19); noise(t, 710, .124, .22 * v); break;
     case 'launch': noise(t, 2100, .32, .22 * v); sweep(425, 1260, .31, .092); break;
     case 'lob': sweep(157, 444, .34, .18, 'triangle'); noise(t, 680, .24, .21 * v); break;
