@@ -1,5 +1,5 @@
 import {
-  DT, WIDTH, ITEMS, TEAMS, clamp, startMatch, current, tick, charge, release,
+  DT, WIDTH, ITEMS, TEAMS, CHAPTERS, clamp, startMatch, current, tick, charge, release,
   cancelCharge, isBot, aimAt, aims, jump, setTool, remaining,
 } from './model.js'
 import { botInput } from './bot.js'
@@ -102,7 +102,11 @@ export class Game {
       this.scene = this.fx = this.match = null
       this.audio.music('menu')
     }
-    this.announce(screen === 'story' ? (this.chapter === 3 ? 'Epilogue' : 'Chapter ' + (this.chapter + 1)) : screen)
+    if (screen === 'story') {
+      const part = CHAPTERS[this.chapter]
+      const section = this.chapter === 3 ? 'Epilogue.' : 'Chapter ' + (this.chapter + 1) + '.'
+      this.announce([section, part.title, part.speaker, part.line, part.body, part.tip].join(' '))
+    } else this.announce(screen)
   }
   show(name) {
     this.clearUI()
@@ -110,7 +114,11 @@ export class Game {
     this.modal = name
     this.modalAge = 0
     this.audio.pause(!!name || this.hidden)
-    if (name) this.announce(name)
+    if (name === 'guide') {
+      this.announce('Field guide. A and D move. W jumps, then W opens the parachute. Q backflips. ' +
+        'Use up and down to aim, left and right for power, and F to turn. Press 1 to 6 to pick a tool. ' +
+        'Tap Space to toss or hold to charge. H closes the guide.')
+    } else if (name) this.announce(name)
   }
   start(options) {
     this.go('play')
@@ -219,7 +227,8 @@ export class Game {
       if (e.type === 'turn') {
         this.reset()
         this.tipTime = 0
-        this.announce(TEAMS[current(s).side].name + ', ' + current(s).name + ' to play. Wind ' + Math.abs(s.wind) + (s.wind < 0 ? ' left.' : ' right.'))
+        const wind = s.wind ? Math.abs(s.wind) + (s.wind < 0 ? ' left.' : ' right.') : 'calm.'
+        this.announce(TEAMS[current(s).side].name + ', ' + current(s).name + ' to play. Wind ' + wind)
       } else if (e.type === 'launch' && !this.settings.taught && !isBot(s)) {
         this.settings.taught = true
         this.save()

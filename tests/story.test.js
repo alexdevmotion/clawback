@@ -4,7 +4,7 @@ import { audio } from '../audio.js'
 import { assets, ctx, createCanvas } from '../scripts/snapshot.mjs'
 import { Game } from '../src/game.js'
 import { plan } from '../src/bot.js'
-import { centerY, current, rad, ready, WIDTH } from '../src/model.js'
+import { centerY, current, rad, ready, CHAPTERS, WIDTH } from '../src/model.js'
 
 // Play the same release path as a person. The pilot can look at the board and
 // choose a move, but can act only through a key press or a pointer gesture.
@@ -15,7 +15,9 @@ test('a solo player can finish all three consecutive battles and reach the epilo
     setItem: (key, value) => values.set(key, value),
   }
   let seed = 1186
-  const game = new Game({ assets, audio, makeCanvas: createCanvas, storage, seed: () => ++seed })
+  const announcements = []
+  const game = new Game({ assets, audio, makeCanvas: createCanvas, storage, seed: () => ++seed,
+    announce: text => announcements.push(text) })
   const press = code => { game.keyDown(code); game.keyUp(code) }
   const tap = (x, y) => { game.pointerDown(x, y); game.pointerUp(x, y) }
   const choose = id => {
@@ -28,6 +30,7 @@ test('a solo player can finish all three consecutive battles and reach the epilo
   for (let chapter = 0; chapter < 3; chapter++) {
     assert.equal(game.screen, 'story')
     assert.equal(game.chapter, chapter)
+    assert.ok(announcements.at(-1).includes(CHAPTERS[chapter].body))
     choose('mission')
     assert.equal(game.screen, 'play')
     const match = game.match
@@ -54,6 +57,7 @@ test('a solo player can finish all three consecutive battles and reach the epilo
   }
   assert.equal(game.screen, 'story')
   assert.equal(game.chapter, 3)
+  assert.ok(announcements.at(-1).includes(CHAPTERS[3].body))
   assert.ok(JSON.parse(values.get('clawback.v1')).finished)
   choose('home')
   assert.equal(game.screen, 'title')
