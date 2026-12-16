@@ -1,5 +1,5 @@
-import { ARENAS, WIDTH as W, HEIGHT as H, clamp, randomSeed, lotTop } from './model.js'
-import { BLACK, WHITE, IVORY, INK, SUN, SKY, GOLD, MINT, RED, ROUND, HEAD, COND, box, poly, line, dot, dots, oval, draw, grad, paint, text, grain, sparkle, style } from './paint.js'
+import { ARENAS, WIDTH as W, HEIGHT as H, randomSeed, lotTop } from './model.js'
+import { BLACK, WHITE, IVORY, INK, SUN, SKY, RED, COND, box, poly, line, dot, dots, oval, draw, grad, paint, text, grain, sparkle, style } from './paint.js'
 
 export const MOODS = [
   {

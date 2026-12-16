@@ -1,11 +1,11 @@
 import {
-  DT, WIDTH, HEIGHT, ITEMS, TEAMS, clamp, startMatch, current, tick, charge, release,
-  cancelCharge, canWalk, isBot, aimAt, aims, jump, setTool, remaining,
+  DT, WIDTH, ITEMS, TEAMS, clamp, startMatch, current, tick, charge, release,
+  cancelCharge, isBot, aimAt, aims, jump, setTool, remaining,
 } from './model.js'
 import { botInput } from './bot.js'
 import { Scene } from './world.js'
 import { Effects, paintBattle } from './fx.js'
-import { style, box, BLACK, SUN } from './paint.js'
+import { style } from './paint.js'
 import { titleScreen, setupScreen, storyScreen, modal, report } from './menu.js'
 import { paintHud } from './hud.js'
 
@@ -36,7 +36,6 @@ export class Game {
     this.canFullscreen = !!fullscreen
     this.time = 0
     this.age = 0
-    this.anim = 0
     this.buttons = []
     this.thumbs = []
     this.pointers = new Map()

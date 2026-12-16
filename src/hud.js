@@ -1,5 +1,5 @@
-import { TEAMS, ITEMS, WIDTH as W, HEIGHT as H, clamp, ease, current, isBot, aims, ready, canWalk, totals, remaining, alive } from './model.js'
-import { BLACK, WHITE, IVORY, INK, SUN, SKY, GOLD, MINT, RED, MUTED, HEAD, ROUND, BODY, COND, box, poly, line, dot, dots, draw, grad, paint, text, grain, sparkle, style, glyph, measure } from './paint.js'
+import { TEAMS, ITEMS, WIDTH as W, clamp, ease, current, isBot, aims, ready, canWalk, totals, remaining, alive } from './model.js'
+import { BLACK, WHITE, IVORY, INK, SUN, SKY, MINT, RED, MUTED, HEAD, ROUND, BODY, COND, box, line, dot, grad, text, glyph, measure } from './paint.js'
 import { crab, tool } from './actors.js'
 import { button, iconBtn } from './menu.js'
 
@@ -8,7 +8,7 @@ function teamCard(g, s, side) {
   const p = active ? current(s) : s.crabs.slice(side * 3, 3 * side + 3).find(alive) || s.crabs[side * 3]
   const sign = side ? -1 : 1
   g.save(); g.translate(x, 58)
-  const left = -158, right = 158
+  const left = -158
   const a = active ? SUN : INK
   box(g, left, -31, 316, 70, BLACK, BLACK, 4, 12)
   box(g, left, -35, 316, 69, IVORY, BLACK, 4, 12)
@@ -47,10 +47,11 @@ function windDial(g, s) {
   box(g, -92, -30, 75, 61, danger ? RED : SUN, null, 0, 7)
   text(g, String(time), -54, 0, 41, INK, ROUND)
   const speed = Math.abs(s.wind)
-  glyph(g, 'wind', 7, -13, 14, WHITE)
+  text(g, 'WIND', 13, -13, 18.5, IVORY)
   text(g, String(speed), 58, -13, 23, WHITE, ROUND)
   g.save(); g.translate(38, 13); g.scale(s.wind < 0 ? -1 : 1, 1)
-  for (let i = 0; i < 5; i++) glyph(g, 'right', (i - 2) * 17, 0, 13, i <= Math.floor(speed / 18) ? MINT : '#495670')
+  if (!speed) text(g, 'CALM', 0, -1, 18.5, MINT)
+  else for (let i = 0; i < 5; i++) glyph(g, 'right', (i - 2) * 17, 0, 13, i <= Math.floor(speed / 18) ? MINT : '#495670')
   g.restore()
   box(g, -63, 30, 126, 28, BLACK, BLACK, 1, 7)
   text(g, 'TURN  ' + s.turn, 0, 44, 18.5, IVORY)

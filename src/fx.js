@@ -1,11 +1,10 @@
-import { current, clamp, ease, TEAMS, WIDTH, randomSeed, preview, rad, centerY, loanSpot, isBot, alive, aims } from './model.js'
+import { current, clamp, ease, TEAMS, WIDTH, randomSeed, preview, rad, centerY, loanSpot, isBot, alive } from './model.js'
 import { INK, BLACK, WHITE, IVORY, GOLD, SUN, SKY, MINT, RED, ROUND, HEAD, COND, text, line, box, dot, oval, poly, burst, sparkle, measure, glyph } from './paint.js'
 import { bill, crab, coffee, tool } from './actors.js'
 import { paintWater } from './world.js'
 
 const punchlines = {
   toss: ['PER MY LAST EMAIL!', 'CIRCLE BACK ON THIS!', 'URGENT. NO CONTEXT.', 'JUST A QUICK ONE!', 'KIND REGARDS!', 'I’VE LOOPED YOU IN.'],
-  impact: ['OUCH!', 'OOF!', 'YIKES!', 'BONK!', 'GULP!', 'OOF!'],
   splash: ['GONE REMOTE!', 'NOW LIQUID!', 'SPLASH!', 'OFFSHORED!', 'DEEP DIVE!'],
   ko: ['OUT OF OFFICE!', 'DOWNSIZED!', 'LET GO!', 'LOGGED OFF!', 'LAID OFF!'],
   miss: ['REPLY ALL?', 'MARKED AS SPAM', 'UNDELIVERABLE', 'RETURN TO SENDER'],
@@ -251,7 +250,7 @@ export class Effects {
 function nameTags(g, s) {
   const tags = []
   for (const c of s.crabs) {
-    if (!alive(c)) continue
+    if (!alive(c) || c.hurt > 0.3) continue
     const team = TEAMS[c.side]
     const active = s.active === c.id && s.phase === 'aim'
     const w = measure(g, c.name, 18) + 55

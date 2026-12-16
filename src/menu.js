@@ -1,5 +1,5 @@
 import { ARENAS, CHAPTERS, TEAMS, ITEMS, WIDTH as W, HEIGHT as H, clamp, ease, startMatch, totals } from './model.js'
-import { BLACK, INK, WHITE, IVORY, GOLD, SUN, SKY, MINT, RED, MUTED, HEAD, ROUND, COND, BODY, line, box, poly, dot, dots, oval, draw, grad, sparkle, text, measure, glyph, fitImage, paragraph, burst, font, style } from './paint.js'
+import { BLACK, INK, WHITE, IVORY, GOLD, SUN, MINT, RED, MUTED, HEAD, ROUND, COND, BODY, line, box, poly, dot, dots, draw, grad, sparkle, text, measure, glyph, fitImage, paragraph, burst, style } from './paint.js'
 import { bill, crab, tool } from './actors.js'
 import { Scene, paintWater, MOODS } from './world.js'
 
@@ -368,6 +368,10 @@ export function report(g, ui) {
   g.save(); g.translate(0, (1 - ease(ui.age / 0.24)) * (ui.settings.reduced ? 0 : 42))
   panel(g, 206, 84, 1028, 635, IVORY, 12, 12)
   if (next) storyToken(g, s.arena, t)
+  else if (s.campaign && s.arena > 0) {
+    text(g, 'SHOW THE WHOLE FLIGHT PATH', 720, 305, 19.5, '#415772')
+    toggle(g, ui, 'arc', 'Full arc', ui.guideArc, 611, 329, 218)
+  }
   const title = next ? reveals[s.arena][0] : drawGame ? 'ALL WASHED UP!' : s.local ? TEAMS[side].name + ' WINS!' : win ? 'TAKEOVER!' : 'DOWNSIZED!'
   text(g, title, 720, 169, 77, INK, HEAD, 'center', null, 0, 770)
   text(g, next ? reveals[s.arena][1] : drawGame ? 'Both companies filed for liquidation.' : win ? 'Blue Chip is officially out of its depth.' : 'Blue Chip has exceeded its quarterly targets.', 720, 233, 23, INK, BODY)
