@@ -1,5 +1,7 @@
 # Clawback
 
+[**▶ Play now in your browser**](https://alexdevmotion.github.io/clawback/)
+
 [**Download the offline game**](https://github.com/alexdevmotion/clawback/releases/latest/download/Clawback.html) · [Watch gameplay](https://github.com/alexdevmotion/clawback/releases/latest/download/Clawback.mp4)
 
 ![The chairman counts his cash above a flooded city.](docs/cover.webp)
